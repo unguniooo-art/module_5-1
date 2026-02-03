@@ -4,6 +4,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.database import engine, Base
 from app.routers import examples
 from app.routers import auth
+from app.routers import code_review
 
 # 데이터베이스 테이블 생성
 Base.metadata.create_all(bind=engine)
@@ -22,6 +23,7 @@ app.add_middleware(
 # 라우터 등록
 app.include_router(examples.router)
 app.include_router(auth.router, prefix="/api/auth", tags=["auth"])
+app.include_router(code_review.router)
 
 
 @app.get("/api/health")
